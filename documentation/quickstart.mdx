@@ -1,0 +1,45 @@
+---
+title: Quickstart
+description: Get up and running with Vallo in under 5 minutes.
+---
+
+## 1. Sign in
+
+Go to [app.vallo.dev](https://app.vallo.dev) and sign in with your GitHub account. Vallo uses your GitHub identity for authentication and commit attribution.
+
+## 2. Install the GitHub App
+
+When prompted, install the **Vallo Agent** GitHub App on your organization or personal account. This gives Vallo read/write access to your repositories for cloning, branching, and creating pull requests.
+
+## 3. Create your first session
+
+1. Click **New Session** from the dashboard
+2. Select a repository and model
+3. Describe what you want the agent to do
+4. Watch it work in real time
+
+The agent will clone your repo into a cloud sandbox, make the requested changes, and you can create a PR when it's done.
+
+## 4. (Optional) Install the CLI
+
+```bash
+npm install -g @vallo-sdk/cli
+vallo login
+```
+
+Then run agents from your terminal:
+
+```bash
+vallo run --repo owner/name "add input validation to the signup form"
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="How it works" icon="gear" href="/documentation/how-it-works">
+    Understand the architecture behind sessions, sandboxes, and agents.
+  </Card>
+  <Card title="Configure your repo" icon="wrench" href="/documentation/dev-config">
+    Set up dev commands, build profiles, and secrets for your repositories.
+  </Card>
+</CardGroup>

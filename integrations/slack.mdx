@@ -1,0 +1,30 @@
+---
+title: Slack
+description: Run coding agents directly from Slack channels.
+---
+
+The Vallo Slack bot lets your team create and interact with agent sessions without leaving Slack.
+
+## Setup
+
+1. Go to **Settings > Integrations** in the Vallo dashboard
+2. Click **Connect Slack**
+3. Authorize the Vallo app in your Slack workspace
+4. The bot will appear in your workspace as **@Vallo**
+
+## Usage
+
+Mention the bot in any channel or DM:
+
+```
+@Vallo fix the broken login redirect in the auth module
+```
+
+The bot will:
+1. Create a session with the appropriate repo (based on channel configuration)
+2. Stream the agent's progress as threaded replies
+3. Share the PR link when done
+
+## Channel configuration
+
+You can associate Slack channels with specific repositories in the Vallo dashboard, so the bot knows which repo to work on when mentioned in a channel.

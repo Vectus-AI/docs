@@ -1,0 +1,57 @@
+---
+title: Models
+description: Vallo supports multiple AI models from Anthropic, OpenAI, and open-source providers.
+---
+
+## Supported models
+
+### Anthropic
+
+| Model | Description | Reasoning |
+| --- | --- | --- |
+| Claude Sonnet 4.6 | Latest, balanced performance | low, medium, high, max |
+| Claude Haiku 4.5 | Fast and efficient | high, max |
+| Claude Sonnet 4.5 | Balanced performance | high, max |
+| Claude Opus 4.5 | Most capable | high, max |
+| Claude Opus 4.6 | Latest, most capable | low, medium, high, max |
+
+### OpenAI
+
+| Model | Description | Reasoning |
+| --- | --- | --- |
+| GPT 5.2 | 400K context, fast | none, low, medium, high, xhigh |
+| GPT 5.2 Codex | Optimized for code | low, medium, high, xhigh |
+| GPT 5.3 Codex | Latest codex | low, medium, high, xhigh |
+| GPT 5.3 Codex Spark | Low-latency variant | low, medium, high, xhigh |
+| GPT 5.4 | Latest frontier model | low, medium, high, xhigh |
+
+### OpenCode (Zen models)
+
+| Model | Description |
+| --- | --- |
+| Kimi K2.5 | Moonshot AI |
+| MiniMax M2.5 | MiniMax |
+| GLM 5 | Z.ai 744B MoE |
+
+## Reasoning effort
+
+Most models support configurable **reasoning effort** that controls how much thinking the model does before responding:
+
+- **none** — No reasoning (fastest, OpenAI only)
+- **low / medium / high** — Progressive reasoning depth
+- **xhigh** — Extended reasoning (OpenAI only)
+- **max** — Maximum reasoning budget (Anthropic extended thinking)
+
+## Managing models
+
+Enable or disable models for your organization in **Settings > Models**, or via the CLI:
+
+```bash
+vallo model list
+vallo model enable opencode/kimi-k2.5
+vallo model disable openai/gpt-5.2
+```
+
+## Bring your own keys
+
+You can configure your own API keys for each provider in **Settings > Integrations**. When set, Vallo uses your keys instead of the platform's shared quota.

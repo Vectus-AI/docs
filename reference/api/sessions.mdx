@@ -1,0 +1,109 @@
+---
+title: Sessions API
+description: REST API endpoints for session management.
+---
+
+## List sessions
+
+<ParamField query="status" type="string">Filter by status: `active`, `archived`, `completed`</ParamField>
+<ParamField query="limit" type="number">Max results (default 50)</ParamField>
+<ParamField query="offset" type="number">Pagination offset</ParamField>
+
+```bash
+GET /sessions
+```
+
+## Create session
+
+```bash
+POST /sessions
+```
+
+```json
+{
+  "repoOwner": "acme",
+  "repoName": "web-app",
+  "model": "anthropic/claude-sonnet-4-6",
+  "title": "Fix login bug",
+  "reasoningEffort": "high"
+}
+```
+
+## Get session
+
+```bash
+GET /sessions/:id
+```
+
+## Update session
+
+```bash
+PATCH /sessions/:id
+```
+
+```json
+{
+  "title": "New title",
+  "visibility": "org"
+}
+```
+
+## Delete session
+
+```bash
+DELETE /sessions/:id
+```
+
+## Send prompt
+
+```bash
+POST /sessions/:id/prompt
+```
+
+```json
+{
+  "content": "Now add tests for the new validation",
+  "model": "anthropic/claude-sonnet-4-6",
+  "reasoningEffort": "high"
+}
+```
+
+## Stop execution
+
+```bash
+POST /sessions/:id/stop
+```
+
+## Warm sandbox
+
+```bash
+POST /sessions/:id/warm
+```
+
+## Archive / Unarchive
+
+```bash
+POST /sessions/:id/archive
+POST /sessions/:id/unarchive
+```
+
+## Create pull request
+
+```bash
+POST /sessions/:id/pr
+```
+
+```json
+{
+  "title": "Fix login redirect",
+  "body": "Resolves the auth redirect loop."
+}
+```
+
+## Get events / messages / artifacts
+
+```bash
+GET /sessions/:id/events?limit=50
+GET /sessions/:id/messages
+GET /sessions/:id/artifacts
+```

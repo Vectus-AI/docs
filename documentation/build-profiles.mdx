@@ -1,0 +1,40 @@
+---
+title: Build profiles
+description: Named build configurations for different environments or workflows within a repository.
+---
+
+**Build profiles** let you define multiple sandbox configurations for a single repo. This is useful for monorepos, multi-environment setups, or repos that need different dev server configs for different tasks.
+
+## What's in a profile
+
+- **Name** — A label for the profile (e.g., "Frontend", "API", "Full stack")
+- **Dev config** — Dev command, port, build command, framework, setup script
+- **Working directory** — Subdirectory to work in (e.g., `packages/web`)
+- **Secret config** — Which secret set to inject
+- **Services** — Companion services (PostgreSQL, Redis, etc.)
+- **Resource tier** — CPU/RAM allocation for the sandbox
+- **Custom terminals** — Named terminal processes to start alongside the dev server
+
+## Creating profiles
+
+### Web dashboard
+
+Go to **Settings > Repositories > [repo name] > Build Profiles** and click "Add Profile".
+
+### SDK
+
+```typescript
+await client.repos.createBuildProfile("owner", "name", {
+  name: "Frontend",
+  devCommand: "npm run dev",
+  devPort: 3000,
+  workingDirectory: "packages/web",
+  resourceTier: "medium",
+});
+```
+
+## Using profiles
+
+When creating a session, you can select which build profile to use. The sandbox will be configured according to that profile's settings.
+
+If no profile is specified, the repo's default dev config is used.

@@ -1,0 +1,42 @@
+---
+title: How it works
+description: The architecture behind Vallo's AI coding agents.
+---
+
+## Architecture overview
+
+Vallo is a serverless platform built on Cloudflare Workers, Modal, and Vercel:
+
+- **Control Plane** — A Cloudflare Worker with Durable Objects that manages sessions, WebSocket connections, and coordinates sandbox lifecycle
+- **Sandboxes** — Isolated containers on Modal where agents run, with full repo access and dev tooling
+- **Web App** — A Next.js dashboard on Vercel for managing sessions, repos, and settings
+- **SDK** — TypeScript client library for programmatic access
+
+## Session lifecycle
+
+1. **Create** — A session is created with a target repo and model. The control plane allocates a Durable Object to manage its state.
+2. **Spawn** — A sandbox container is provisioned on Modal with the repo cloned and dependencies installed.
+3. **Execute** — The AI model receives your prompt and works in the sandbox — reading files, editing code, running commands.
+4. **Stream** — All agent activity (tool calls, file edits, terminal output) is streamed in real time via WebSocket.
+5. **Complete** — The agent finishes, and you can review changes, create a PR, or send follow-up prompts.
+6. **Archive** — When done, the sandbox is snapshotted and shut down. Sessions can be unarchived later.
+
+## Sandbox environment
+
+Each sandbox is a Linux container with:
+
+- The full repository cloned and checked out to a working branch
+- Node.js, Python, and common dev tools pre-installed
+- Configurable CPU and RAM (small to xlarge resource tiers)
+- Optional services like PostgreSQL, Redis, MongoDB
+- Dev server support with preview URLs tunneled through Cloudflare
+- Git credentials for pushing and creating PRs
+- User-configured secrets injected as environment variables
+
+## Real-time communication
+
+The control plane maintains WebSocket connections between clients (web, CLI, Slack) and sandboxes. Events flow bidirectionally:
+
+- **Client → Sandbox**: Prompts, stop commands
+- **Sandbox → Client**: Token streaming, tool calls, file changes, git operations, errors
+- **Presence**: Multiple users can watch the same session simultaneously

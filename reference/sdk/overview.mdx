@@ -1,0 +1,80 @@
+---
+title: SDK overview
+description: The Vallo TypeScript SDK for building custom integrations.
+---
+
+The `@vallo-sdk/sdk` package provides a typed TypeScript client for the Vallo control plane API.
+
+## Installation
+
+```bash
+npm install @vallo-sdk/sdk
+```
+
+## Entry points
+
+| Import | Use case |
+| --- | --- |
+| `@vallo-sdk/sdk/server` | Server-side authenticated client (HMAC or PAT) |
+| `@vallo-sdk/sdk/browser` | Browser WebSocket client |
+| `@vallo-sdk/sdk` | Shared types and all client factories |
+| `@vallo-sdk/sdk/resources/tasks` | Task scheduler client |
+
+## Quick start (HMAC — for server-to-server)
+
+```typescript
+import { createServerClient } from "@vallo-sdk/sdk/server";
+
+const client = createServerClient({
+  baseUrl: "https://api.vallo.dev",
+  secret: process.env.INTERNAL_CALLBACK_SECRET,
+});
+
+const { sessionId } = await client.sessions.create({
+  repoOwner: "acme",
+  repoName: "web-app",
+  model: "anthropic/claude-sonnet-4-6",
+  orgId: "org-123",
+});
+```
+
+## Quick start (PAT — for CLI / programmatic access)
+
+```typescript
+import { createPATClient } from "@vallo-sdk/sdk/server";
+
+const client = createPATClient({
+  baseUrl: "https://api.vallo.dev",
+  token: process.env.VALLO_TOKEN,
+});
+
+// PATs are user-scoped. Pass orgId on org-scoped methods:
+const repos = await client.repos.list({ orgId: "org-123" });
+const models = await client.models.getPreferences({ orgId: "org-123" });
+
+// Session list is automatically scoped to the authenticated user:
+const { sessions } = await client.sessions.list({ status: "active" });
+```
+
+Both `createServerClient` and `createPATClient` return the same `ServerClient` interface — the only difference is how the `Authorization` header is generated.
+
+## Organization context
+
+The SDK does **not** inject orgId automatically. For endpoints that need org context (repos, model preferences, session creation), pass `orgId` explicitly:
+
+```typescript
+// Repos — orgId as query param
+await client.repos.list({ orgId: "org-123" });
+
+// Models — orgId as query param
+await client.models.getPreferences({ orgId: "org-123" });
+
+// Sessions — orgId in body
+await client.sessions.create({
+  repoOwner: "acme",
+  repoName: "web-app",
+  orgId: "org-123",
+});
+```
+
+Session listing, show, and lifecycle commands (stop, archive, etc.) are scoped by the authenticated userId and don't need orgId.

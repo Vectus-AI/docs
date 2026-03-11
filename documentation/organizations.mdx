@@ -1,0 +1,32 @@
+---
+title: Organizations
+description: Manage teams, usage limits, and shared settings.
+---
+
+Organizations group users, repositories, and settings together. Each org has its own model preferences, secrets, and usage quotas.
+
+## Roles
+
+| Role | Permissions |
+| --- | --- |
+| **Owner** | Full access, manage members, billing, and settings |
+| **Admin** | Manage settings and members |
+| **Member** | Create sessions, view org-visible sessions |
+
+## Usage and limits
+
+Each organization has configurable limits:
+
+- **Concurrent sessions** — Max active sessions at once
+- **Monthly sessions** — Total sessions per billing period
+- **Sandbox minutes** — Total compute time per month
+
+Check usage via the dashboard (**Settings > Organization**) or CLI:
+
+```bash
+vallo org usage
+```
+
+## GitHub integration
+
+Organizations connect to a GitHub App installation, which provides repository access. When you install the Vallo GitHub App on a GitHub org, all repos from that installation can be imported.

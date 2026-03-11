@@ -1,0 +1,65 @@
+---
+title: CLI overview
+description: The Vallo CLI lets you run AI coding agents from your terminal.
+---
+
+## Installation
+
+```bash
+npm install -g @vallo-sdk/cli
+```
+
+## Authentication
+
+```bash
+vallo login
+```
+
+This opens your browser for GitHub authentication. Once authorized, a token is stored locally and the CLI is ready to use. Your organizations are auto-detected.
+
+## Quick start
+
+```bash
+# One-shot: create a session, send a prompt, stream the output
+vallo run --repo owner/name "fix the login bug in auth.ts"
+
+# Interactive: attach to a session and chat with the agent
+vallo session open <session-id>
+
+# List your active sessions
+vallo session list
+
+# List your repos
+vallo repo list
+
+# Check who you're logged in as
+vallo whoami
+```
+
+## Global flags
+
+| Flag | Description |
+| --- | --- |
+| `--json` | Output raw JSON instead of formatted tables |
+| `--org <orgId>` | Override the default organization for this command |
+| `--api-url <url>` | Override the control plane URL |
+| `--no-color` | Disable colors |
+| `--verbose` | Show HTTP request/response details |
+
+## Organization context
+
+The CLI is authenticated as a **user**, not an org. Most commands that interact with repos or org-scoped settings need to know which org to use. This is resolved in order:
+
+1. `--org <id>` flag (per-command override)
+2. `VALLO_ORG` environment variable
+3. `defaultOrg` in `~/.config/vallo/config.json` (set during login or manually)
+
+If you only belong to one org, it's set automatically during `vallo login`.
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `VALLO_TOKEN` | Auth token (overrides stored credentials, useful for CI/CD) |
+| `VALLO_API_URL` | Control plane URL override |
+| `VALLO_ORG` | Default organization override |

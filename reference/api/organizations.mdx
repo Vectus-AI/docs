@@ -1,0 +1,47 @@
+---
+title: Organizations API
+description: REST API endpoints for organization management.
+---
+
+## List organizations
+
+```bash
+POST /orgs
+```
+
+Lists the authenticated user's GitHub organizations and syncs them.
+
+## Get organization
+
+```bash
+GET /orgs/:orgId
+```
+
+## Check membership
+
+```bash
+GET /orgs/:orgId/membership
+```
+
+## Usage and limits
+
+```bash
+GET /organizations/:orgId/usage
+```
+
+Returns current usage metrics and configured limits:
+
+```json
+{
+  "current": {
+    "activeSessions": 3,
+    "monthlySessions": 47,
+    "sandboxMinutes": 1240
+  },
+  "limits": {
+    "concurrentSessionLimit": 10,
+    "monthlySessionLimit": 500,
+    "monthlySandboxMinutesLimit": 10000
+  }
+}
+```

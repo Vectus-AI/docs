@@ -1,0 +1,29 @@
+---
+title: Repositories
+description: Connect your GitHub repositories to Vallo for AI-powered development.
+---
+
+Vallo accesses your repositories through a **GitHub App** installed on your organization or personal account. The app provides read/write access for cloning, branching, and creating pull requests.
+
+## Connecting repos
+
+1. Install the Vallo GitHub App on your GitHub account/org
+2. Select which repositories to grant access to
+3. Repos appear automatically in the Vallo dashboard
+
+## Repository settings
+
+Each repo can be configured with:
+
+- **Dev config** — Dev server command, port, build command, framework, setup script
+- **Build profiles** — Named configurations for different environments or workflows
+- **Secrets** — Environment variables injected into the sandbox
+- **Secret configs** — Named sets of secrets for different environments
+
+## Enriched metadata
+
+Vallo tracks metadata for each connected repo including:
+
+- Default branch name
+- Whether build profiles and secret configs are configured
+- Warm snapshot status (built, building, or not configured)

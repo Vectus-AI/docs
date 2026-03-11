@@ -1,0 +1,69 @@
+---
+title: SessionSocket
+description: Real-time WebSocket client for streaming agent events.
+---
+
+`SessionSocket` is a framework-agnostic WebSocket client for subscribing to real-time session events.
+
+## Usage
+
+```typescript
+import { SessionSocket } from "@vallo-sdk/sdk";
+
+const socket = new SessionSocket(
+  "wss://api.vallo.dev",
+  sessionId,
+  async () => {
+    // Return a fresh WS auth token
+    const { token } = await client.sessions.generateWsToken(sessionId, { userId });
+    return token;
+  }
+);
+
+socket.on("sandboxEvent", (event) => {
+  if (event.type === "token") {
+    process.stdout.write(event.content);
+  }
+});
+
+socket.on("sandboxStatus", (status) => {
+  console.log("Sandbox:", status);
+});
+
+socket.connect();
+```
+
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `stateChange` | `SessionSocketState` | Connection state changed |
+| `sessionState` | `SessionState` | Full session state update |
+| `sandboxEvent` | `SandboxEvent` | Agent tool call, token, error, etc. |
+| `sandboxStatus` | `string` | Sandbox warming/ready/stopped |
+| `processingStatus` | `boolean` | Agent started/stopped processing |
+| `artifactCreated` | `object` | New artifact (PR, branch, etc.) |
+| `titleUpdated` | `string` | Session title changed |
+| `presenceSync` | `ParticipantPresence[]` | Full presence roster |
+| `presenceUpdate` | `ParticipantPresence[]` | Presence delta |
+| `error` | `{ code, message }` | Error from server |
+| `subscribed` | `{ state, participantId }` | Auth success with initial state |
+
+## Methods
+
+| Method | Description |
+| --- | --- |
+| `connect()` | Open WebSocket connection |
+| `disconnect()` | Close and prevent reconnection |
+| `reconnect()` | Force reconnect |
+| `sendPrompt(content, model?, reasoning?)` | Send a chat prompt |
+| `stop()` | Stop agent execution |
+| `fetchHistory(cursor, limit)` | Load older events |
+| `on(event, handler)` | Subscribe to an event (returns unsubscribe fn) |
+| `off(event, handler)` | Unsubscribe from an event |
+
+## Resilience
+
+- Auto-reconnects with exponential backoff (up to 5 attempts, max 30s delay)
+- 30-second ping/pong keepalive
+- Stops reconnecting on auth errors (codes 4001, 4002)

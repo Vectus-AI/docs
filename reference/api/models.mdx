@@ -1,0 +1,28 @@
+---
+title: Models API
+description: REST API endpoints for model preference management.
+---
+
+## Get model preferences
+
+```bash
+GET /model-preferences?orgId=...
+```
+
+Returns the list of enabled model IDs for the organization.
+
+## Set model preferences
+
+```bash
+PUT /model-preferences?orgId=...
+```
+
+```json
+{
+  "enabledModels": [
+    "anthropic/claude-sonnet-4-6",
+    "anthropic/claude-opus-4-6",
+    "openai/gpt-5.3-codex"
+  ]
+}
+```

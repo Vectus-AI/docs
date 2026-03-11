@@ -1,0 +1,49 @@
+---
+title: Dev config
+description: Configure how Vallo sets up and runs your project in sandboxes.
+---
+
+Each repository can have a **dev config** that tells Vallo how to set up the development environment and run the dev server.
+
+## Settings
+
+| Field | Description | Example |
+| --- | --- | --- |
+| `setupScript` | Command to run after cloning (install deps, etc.) | `npm install` |
+| `devCommand` | Command to start the dev server | `npm run dev` |
+| `devPort` | Port the dev server listens on | `3000` |
+| `buildCommand` | Command to build the project | `npm run build` |
+| `framework` | Framework hint for optimized handling | `nextjs`, `vite`, `remix` |
+
+## Setting dev config
+
+### Web dashboard
+
+Go to **Settings > Repositories > [repo name]** and fill in the dev config fields.
+
+### CLI
+
+```bash
+vallo repo config set owner/name \
+  --dev-cmd "npm run dev" \
+  --dev-port 3000 \
+  --build-cmd "npm run build" \
+  --framework nextjs \
+  --setup "npm install"
+```
+
+### SDK
+
+```typescript
+await client.repos.updateDevConfig("owner", "name", {
+  devCommand: "npm run dev",
+  devPort: 3000,
+  buildCommand: "npm run build",
+  framework: "nextjs",
+  setupScript: "npm install",
+});
+```
+
+## Preview URLs
+
+When a dev server is configured, Vallo automatically tunnels it through Cloudflare and provides a **preview URL** at `{sessionId}.preview.vallo.dev`. This lets you see the running app in your browser while the agent works on it.

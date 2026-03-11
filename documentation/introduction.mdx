@@ -1,0 +1,35 @@
+---
+title: Introduction
+description: Vallo is an AI coding agent platform that runs in cloud sandboxes, managed through a web dashboard, CLI, Slack, or SDK.
+---
+
+Vallo gives your team autonomous coding agents that work in isolated cloud sandboxes. Each agent gets its own environment with the full repo cloned, dev tools installed, and secrets injected — so it can read, write, build, test, and push code without touching your local machine.
+
+## How it works
+
+1. **Create a session** — Pick a repo and a model, describe what you need
+2. **Agent works in a sandbox** — Reads code, makes changes, runs commands in an isolated container
+3. **Review and merge** — The agent creates a PR when done, or you can interact with it in real time
+
+## Key features
+
+- **Multiple AI models** — Claude, GPT, and open-source models via OpenCode
+- **Real-time streaming** — Watch the agent work via web dashboard, CLI, or Slack
+- **Cloud sandboxes** — Powered by Modal, with configurable CPU/RAM and dev server support
+- **Git-native** — Every session works on a branch, with proper commit attribution
+- **Organization support** — Team management, shared secrets, usage limits
+- **Extensible** — TypeScript SDK for building custom integrations
+
+## Choose your interface
+
+<CardGroup cols={3}>
+  <Card title="Web Dashboard" icon="browser" href="/integrations/web">
+    Full-featured UI with real-time streaming, preview URLs, and settings management.
+  </Card>
+  <Card title="CLI" icon="terminal" href="/reference/cli/overview">
+    Run agents from your terminal with `vallo run` or interactive mode.
+  </Card>
+  <Card title="SDK" icon="code" href="/reference/sdk/overview">
+    Build custom integrations with the TypeScript SDK.
+  </Card>
+</CardGroup>

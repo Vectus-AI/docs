@@ -1,0 +1,199 @@
+---
+title: CLI commands
+description: Complete reference for all Vallo CLI commands.
+---
+
+## `vallo login`
+
+Authenticate with your Vallo account via GitHub. Opens browser, receives token automatically.
+
+```bash
+vallo login
+```
+
+## `vallo logout`
+
+Sign out and revoke the CLI token.
+
+```bash
+vallo logout
+```
+
+## `vallo whoami`
+
+Show current authenticated identity, default org, and API URL.
+
+```bash
+vallo whoami
+```
+
+---
+
+## `vallo run`
+
+One-shot mode: create a session, send a prompt, stream output, exit when done.
+
+```bash
+vallo run --repo owner/name "fix the authentication bug in login.ts"
+```
+
+| Flag | Description |
+| --- | --- |
+| `--repo <owner/name>` | Target repository (required) |
+| `--model <model>` | Model override |
+| `--reasoning <effort>` | Reasoning effort: none, low, medium, high, xhigh, max |
+| `--title <title>` | Session title |
+| `--no-stream` | Don't stream output, just print session ID |
+| `--pr` | Auto-create a PR when the agent finishes |
+| `--pr-title <title>` | PR title (used with `--pr`) |
+| `--pr-body <body>` | PR body (used with `--pr`) |
+
+---
+
+## `vallo session`
+
+### `vallo session list`
+
+```bash
+vallo session list [options]
+```
+
+| Flag | Description |
+| --- | --- |
+| `--status <status>` | Filter by status: active, created, completed, archived |
+| `--all` | Include archived sessions (excluded by default) |
+| `--repo <owner/name>` | Filter by repository (server-side) |
+| `--limit <n>` | Results per page (default: 20) |
+| `--page <n>` | Page number, 1-based (default: 1) |
+
+Output includes pagination: `Page 1 of 5 (90 sessions) — next: --page 2`
+
+### `vallo session create`
+
+```bash
+vallo session create --repo owner/name [--model claude-sonnet-4-6] [--title "My task"]
+```
+
+### `vallo session show`
+
+```bash
+vallo session show <session-id>
+```
+
+### `vallo session open`
+
+Attach to a session in interactive REPL mode with real-time streaming.
+
+```bash
+vallo session open <session-id>
+```
+
+**REPL commands:**
+
+| Command | Description |
+| --- | --- |
+| `/help` | Show available commands |
+| `/stop` | Stop current execution |
+| `/pr [title]` | Create a pull request |
+| `/model <model>` | Switch model for next prompt |
+| `/reasoning <effort>` | Set reasoning effort |
+| `/status` | Show session state |
+| `/artifacts` | List artifacts |
+| `/quit` | Disconnect |
+
+### `vallo session prompt`
+
+```bash
+vallo session prompt <session-id> "your message here"
+```
+
+### Other session commands
+
+```bash
+vallo session stop <id>
+vallo session warm <id>
+vallo session archive <id>
+vallo session unarchive <id>
+vallo session delete <id>
+vallo session rename <id> "new title"
+vallo session events <id> [--limit 50]
+vallo session messages <id>
+vallo session artifacts <id>
+vallo session pr <id> --title "PR title" --body "PR description"
+```
+
+---
+
+## `vallo repo`
+
+Requires `--org` or a default org set in config (repos are scoped to a GitHub App installation per org).
+
+```bash
+vallo repo list
+vallo repo show owner/name
+vallo repo config get owner/name
+vallo repo config set owner/name --dev-cmd "npm run dev" --dev-port 3000
+vallo repo secrets list owner/name
+vallo repo secrets set owner/name KEY=value [KEY2=value2]
+vallo repo secrets delete owner/name KEY
+```
+
+---
+
+## `vallo secret`
+
+Global secrets (shared across all repos).
+
+```bash
+vallo secret list
+vallo secret set KEY=value [KEY2=value2]
+vallo secret delete KEY
+```
+
+---
+
+## `vallo model`
+
+Scoped to the active org (from `--org` or default config).
+
+```bash
+vallo model list
+vallo model enable <model-id> [model-id2 ...]
+vallo model disable <model-id>
+```
+
+---
+
+## `vallo org`
+
+```bash
+vallo org list
+vallo org show <org-id>
+vallo org members <org-id>
+vallo org repos <org-id>
+vallo org usage [org-id]
+```
+
+---
+
+## `vallo token`
+
+Manage personal access tokens for CLI and programmatic access.
+
+```bash
+vallo token list
+vallo token create --name "CI server"
+vallo token revoke <token-id>
+```
+
+---
+
+## `vallo config`
+
+```bash
+vallo config show
+vallo config set <key> <value>
+vallo config path
+```
+
+Valid config keys: `defaultOrg`, `defaultModel`, `apiUrl`

@@ -1,0 +1,98 @@
+---
+title: CLI authentication
+description: How the CLI authenticates with your Vallo account.
+---
+
+## Interactive login
+
+```bash
+vallo login
+```
+
+1. Opens your browser to `app.vallo.dev/cli/auth`
+2. You authenticate with GitHub (or are already signed in)
+3. Click "Authorize CLI"
+4. The CLI receives a personal access token via a localhost callback
+5. Token is stored in `~/.config/vallo/credentials.json`
+6. Your organizations are fetched automatically — if you have one, it's set as default; if multiple, you're shown a list
+
+## Organization context
+
+Tokens are **per-user, not per-org**. You choose which org to work with via:
+
+1. **`--org <id>` flag** on any command (highest priority)
+2. **`VALLO_ORG` environment variable**
+3. **Default org in config** (set during login or via `vallo config set defaultOrg <id>`)
+
+Discover your org IDs with:
+
+```bash
+vallo org list
+```
+
+Switch default org:
+
+```bash
+vallo config set defaultOrg <org-id>
+```
+
+Override for a single command:
+
+```bash
+vallo repo list --org <other-org-id>
+```
+
+## Token management
+
+```bash
+# List your CLI tokens
+vallo token list
+
+# Create a new token (for CI/CD or another machine)
+vallo token create --name "GitHub Actions"
+
+# Revoke a token
+vallo token revoke <token-id>
+```
+
+You can also manage tokens in the web dashboard under **Settings > CLI Tokens**.
+
+## CI/CD usage
+
+For non-interactive environments, set the `VALLO_TOKEN` environment variable:
+
+```bash
+export VALLO_TOKEN=vallo_pat_...
+vallo session list  # works without vallo login
+```
+
+## Logout
+
+```bash
+vallo logout
+```
+
+This revokes the token server-side and deletes local credentials.
+
+## Check current identity
+
+```bash
+vallo whoami
+```
+
+Shows your user, default org, and API URL.
+
+## Config files
+
+| File | Purpose |
+| --- | --- |
+| `~/.config/vallo/config.json` | Preferences (default org, model, API URL) |
+| `~/.config/vallo/credentials.json` | Auth token and user info (mode 0600) |
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `VALLO_TOKEN` | Auth token (overrides stored credentials) |
+| `VALLO_API_URL` | Control plane URL override |
+| `VALLO_ORG` | Default organization override |

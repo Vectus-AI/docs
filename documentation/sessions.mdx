@@ -1,0 +1,38 @@
+---
+title: Sessions
+description: Sessions are the core unit of work in Vallo — each one pairs an AI agent with a cloud sandbox to accomplish a task.
+---
+
+A **session** represents a single task or conversation with an AI agent. When you create a session, Vallo spins up an isolated sandbox, clones your repo, and lets the agent work on your request.
+
+## Session states
+
+| Status | Description |
+| --- | --- |
+| `created` | Session initialized, sandbox not yet started |
+| `active` | Sandbox is running, agent is available for prompts |
+| `completed` | Task finished, sandbox may still be warm |
+| `archived` | Sandbox shut down, state preserved for later |
+
+## Creating sessions
+
+Sessions can be created from any interface:
+
+- **Web**: Click "New Session" and select a repo + model
+- **CLI**: `vallo run --repo owner/name "your prompt"` or `vallo session create`
+- **Slack**: Mention the Vallo bot with your request
+- **SDK**: `client.sessions.create({ repoOwner, repoName, model })`
+
+## Interacting with sessions
+
+Once a session is active, you can:
+
+- Send follow-up prompts to refine the agent's work
+- Watch real-time streaming of the agent's actions
+- Stop the agent mid-execution
+- Create a pull request from the session's branch
+- Archive the session to free resources (and unarchive later)
+
+## Visibility
+
+Sessions can be **private** (only the creator can see them) or **org-visible** (all organization members can view and interact).

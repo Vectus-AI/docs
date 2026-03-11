@@ -1,0 +1,43 @@
+---
+title: Sandboxes
+description: Cloud-based development environments where AI agents work on your code.
+---
+
+Every session runs in an isolated **sandbox** — a Linux container provisioned on [Modal](https://modal.com) with your repo, tools, and secrets pre-configured.
+
+## Resource tiers
+
+| Tier | CPU | Memory | Use case |
+| --- | --- | --- | --- |
+| `small` | 0.5–2 cores | 1–2 GB | Simple edits, small repos |
+| `medium` | 1–4 cores | 2–4 GB | Most tasks (default) |
+| `large` | 2–8 cores | 4–8 GB | Large repos, heavy builds |
+| `xlarge` | 4–16 cores | 8–32 GB | Monorepos, intensive compilation |
+
+Resource tiers can be set globally in Settings > Sandbox, or per-repo via build profiles.
+
+## Lifecycle
+
+1. **Warming** — Container is provisioned and the repo is cloned
+2. **Ready** — Dependencies installed, dev server started (if configured)
+3. **Running** — Agent is actively working
+4. **Idle** — Waiting for prompts (auto-shuts down after inactivity timeout)
+5. **Stopped** — Snapshot taken, resources released
+
+## Warm snapshots
+
+For frequently-used repos, Vallo maintains **warm snapshots** — pre-built container images with your repo and dependencies already installed. This reduces sandbox startup time from minutes to seconds.
+
+Warm snapshots are automatically rebuilt when you push to the default branch.
+
+## Services
+
+Sandboxes can include companion services:
+
+- PostgreSQL
+- Redis
+- MongoDB
+- MySQL
+- MinIO (S3-compatible storage)
+
+Configure these in your repo's build profile.

@@ -1,0 +1,68 @@
+---
+title: Tasks
+description: Task scheduling and orchestration for background job management.
+---
+
+The `Tasks` resource provides a scheduler for submitting, monitoring, and orchestrating background tasks.
+
+## Usage
+
+```typescript
+import { Tasks } from "@vallo-sdk/sdk/resources/tasks";
+
+const tasks = new Tasks(baseUrl, authToken);
+
+// Submit a task
+const { taskId } = await tasks.submit({
+  type: "build",
+  payload: { repo: "acme/web-app" },
+});
+
+// Wait for completion
+const result = await tasks.waitFor(taskId, {
+  timeout: 60000,
+  onUpdate: (status) => console.log(status.state),
+});
+```
+
+## Task lifecycle
+
+Tasks move through these states:
+
+`PENDING` → `READY` → `RUNNING` → `COMPLETED` / `FAILED` / `CANCELLED` / `TIMEOUT`
+
+Tasks can also be `BLOCKED` if they depend on other tasks that haven't completed yet.
+
+## Orchestration
+
+### Chains (sequential)
+
+```typescript
+const chain = await tasks.createChain([
+  { type: "lint", payload: {} },
+  { type: "test", payload: {} },
+  { type: "build", payload: {} },
+]);
+```
+
+### Groups (parallel)
+
+```typescript
+const group = await tasks.createGroup([
+  { type: "test-unit", payload: {} },
+  { type: "test-integration", payload: {} },
+]);
+
+await group.waitAll();
+```
+
+### DAGs (dependency graphs)
+
+```typescript
+await tasks.submitBatch([
+  { name: "lint", type: "lint", payload: {} },
+  { name: "test", type: "test", payload: {}, dependsOn: ["lint"] },
+  { name: "build", type: "build", payload: {}, dependsOn: ["lint"] },
+  { name: "deploy", type: "deploy", payload: {}, dependsOn: ["test", "build"] },
+]);
+```

@@ -1,0 +1,123 @@
+---
+title: Server client
+description: Complete reference for the ServerClient interface and all resource methods.
+---
+
+The server client provides five resource namespaces:
+
+```typescript
+interface ServerClient {
+  sessions: SessionsResource;
+  repos: ReposResource;
+  secrets: SecretsResource;
+  models: ModelsResource;
+  organizations: OrganizationsResource;
+  fetch: (path: string, init?: RequestInit) => Promise<Response>;
+  as(identity: TokenIdentity): ServerClient;
+}
+```
+
+## Sessions
+
+| Method | Description |
+| --- | --- |
+| `list(options?)` | List sessions with pagination, status, and repo filtering |
+| `get(id)` | Get full session state |
+| `create(options)` | Create a new session (accepts `orgId` for GitHub App resolution) |
+| `update(id, { title })` | Update session metadata |
+| `delete(id)` | Delete a session |
+| `sendPrompt(id, options)` | Send a prompt to the agent |
+| `stop(id)` | Stop current execution |
+| `warm(id)` | Pre-warm the sandbox |
+| `archive(id)` | Archive a session |
+| `unarchive(id)` | Unarchive a session |
+| `getEvents(id, params?)` | Get session events |
+| `getArtifacts(id)` | Get session artifacts |
+| `getMessages(id, params?)` | Get session messages |
+| `getParticipants(id)` | Get session participants |
+| `addParticipant(id, data)` | Add a participant |
+| `createPR(id, options)` | Create a pull request |
+| `generateWsToken(id, options)` | Generate a WebSocket auth token |
+
+### List options
+
+```typescript
+interface ListSessionsOptions {
+  status?: string;        // "active", "created", "completed", "archived"
+  excludeStatus?: string; // exclude a status (e.g., "archived")
+  repoOwner?: string;     // filter by repo owner
+  repoName?: string;      // filter by repo name
+  limit?: number;         // results per page (default 50, max 100)
+  offset?: number;        // pagination offset
+}
+```
+
+### Create options
+
+```typescript
+interface CreateSessionOptions {
+  repoOwner: string;
+  repoName: string;
+  title?: string;
+  model?: string;
+  reasoningEffort?: string;
+  orgId?: string;          // needed for GitHub App installation resolution
+  githubToken?: string;
+  userId?: string;
+}
+```
+
+## Repos
+
+| Method | Description |
+| --- | --- |
+| `list(params?)` | List accessible repos (`{ orgId }` required for org-scoped repos) |
+| `getMetadata(owner, name)` | Get repo metadata |
+| `updateMetadata(owner, name, data)` | Update repo metadata |
+| `getDevConfig(owner, name)` | Get dev configuration |
+| `updateDevConfig(owner, name, config)` | Update dev configuration |
+| `listSecrets(owner, name)` | List secret keys |
+| `setSecrets(owner, name, options)` | Set secrets |
+| `deleteSecret(owner, name, key)` | Delete a secret |
+
+## Secrets
+
+| Method | Description |
+| --- | --- |
+| `list()` | List global secret keys |
+| `set(options)` | Set global secrets |
+| `delete(key)` | Delete a global secret |
+
+## Models
+
+| Method | Description |
+| --- | --- |
+| `getPreferences(params?)` | Get enabled models (`{ orgId }` for org-scoped prefs) |
+| `setPreferences(options, params?)` | Update enabled models (`{ orgId }` for org-scoped) |
+
+## Organizations
+
+| Method | Description |
+| --- | --- |
+| `list()` | List organizations |
+| `get(id)` | Get org details |
+| `create(options)` | Create an organization |
+| `update(id, options)` | Update an organization |
+| `delete(id)` | Delete an organization |
+| `listMembers(orgId)` | List members |
+| `addMember(orgId, options)` | Add a member |
+| `updateMember(orgId, userId, options)` | Update member role |
+| `removeMember(orgId, userId)` | Remove a member |
+| `listRepos(orgId)` | List org repos |
+| `addRepo(orgId, owner, name)` | Add repo to org |
+| `removeRepo(orgId, owner, name)` | Remove repo from org |
+| `getUsage(orgId)` | Get usage and limits |
+
+## Identity scoping
+
+Use `client.as(identity)` to scope requests to a specific user (HMAC client only):
+
+```typescript
+const scopedClient = client.as({ userId: "user-123", orgId: "org-456" });
+await scopedClient.sessions.list();
+```

@@ -1,0 +1,67 @@
+---
+title: Authentication
+description: How to authenticate with the Vallo API.
+---
+
+The Vallo control plane API supports two authentication mechanisms.
+
+## Personal Access Tokens (PATs)
+
+For CLI and programmatic access. Tokens are prefixed with `vallo_pat_` and sent as Bearer tokens:
+
+```bash
+curl https://api.vallo.dev/sessions \
+  -H "Authorization: Bearer vallo_pat_..."
+```
+
+Create tokens via `vallo login`, `vallo token create`, or the web dashboard under **Settings > CLI Tokens**.
+
+### User-scoped tokens
+
+PATs authenticate a **user**, not an organization. The control plane automatically enforces that the authenticated user can only access their own data (sessions, tokens, etc.).
+
+### Organization context
+
+Many endpoints need an org context (repos, model preferences, session creation). Provide the org per-request:
+
+- **Query parameter**: `?orgId=org-123` (most common)
+- **Header**: `X-Org-Id: org-123`
+
+If no org is specified, org-scoped endpoints may return errors or empty results.
+
+```bash
+# List repos for a specific org
+curl "https://api.vallo.dev/repos?orgId=org-123" \
+  -H "Authorization: Bearer vallo_pat_..."
+
+# List user's orgs (to discover org IDs)
+curl https://api.vallo.dev/user/orgs \
+  -H "Authorization: Bearer vallo_pat_..."
+```
+
+## HMAC internal tokens
+
+For service-to-service communication (web app, Slack bot). Uses time-limited HMAC-SHA256 signed tokens with embedded user and org identity. Not intended for direct use — the SDK handles this automatically.
+
+## Security
+
+- The `userId` is **always enforced** from the authenticated token — clients cannot query another user's data
+- PAT tokens are stored as SHA-256 hashes (plain token only returned at creation time)
+- HMAC tokens expire after 5 minutes to prevent replay attacks
+
+## Token lifecycle
+
+| Property | Value |
+| --- | --- |
+| PAT expiration | Configurable, or never (default) |
+| HMAC token validity | 5 minutes |
+| WS auth token | Per-session, valid until regenerated |
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/user/orgs` | List the authenticated user's organizations |
+| `POST` | `/api-tokens` | Create a new PAT |
+| `GET` | `/api-tokens` | List user's PATs |
+| `DELETE` | `/api-tokens/:id` | Revoke a PAT |

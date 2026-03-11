@@ -1,0 +1,38 @@
+---
+title: GitHub
+description: How Vallo integrates with GitHub for repository access and pull requests.
+---
+
+Vallo uses a **GitHub App** for repository access, and **GitHub OAuth** for user authentication.
+
+## GitHub App
+
+The Vallo GitHub App provides:
+
+- **Repository cloning** — Clone repos into sandboxes
+- **Branch management** — Create and push to `vallo/*` branches
+- **Pull requests** — Create PRs with proper commit attribution
+- **Webhook events** — Rebuild warm snapshots on push to default branch
+
+### Installation
+
+Install the app at the organization or personal account level. You can choose to grant access to all repositories or select specific ones.
+
+### Permissions
+
+| Permission | Access | Purpose |
+| --- | --- | --- |
+| Repository contents | Read & Write | Clone, branch, push |
+| Pull requests | Read & Write | Create and manage PRs |
+| Metadata | Read | List repos |
+
+## GitHub OAuth
+
+User authentication uses GitHub OAuth with these scopes:
+
+- `user:email` — Read your email for account creation
+- `read:org` — List your GitHub organizations
+
+## Commit attribution
+
+All commits made by Vallo agents include proper Git author attribution using your GitHub identity (`username@users.noreply.github.com`).
